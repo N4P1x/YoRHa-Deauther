@@ -4,6 +4,7 @@
 
 [![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange)](https://platformio.org/)
 [![Framework](https://img.shields.io/badge/Framework-Arduino-00979D)](https://github.com/espressif/arduino-esp32)
+[![Author](https://img.shields.io/badge/Author-N4P1x-080808)](https://github.com/N4P1x)
 
 ---
 
@@ -73,7 +74,7 @@ No external antenna, SD card, or display needed.
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/esp32-deauther
+git clone https://github.com/N4P1x/YoRHa-Deauther
 cd esp32-deauther
 
 # Build
@@ -304,5 +305,9 @@ pio run -e adafruit_qtpy_esp32c3
 This project is provided for **educational and security research purposes only**. Unauthorised use of deauthentication attacks against networks you do not own or have explicit permission to test is illegal in most jurisdictions.
 
 ---
+
+---
+
+**Author:** [N4P1x](https://github.com/N4P1x) &middot; sh3rb1n1@gmail.com
 
 *"In the end, we're all just ghosts in the machine."*

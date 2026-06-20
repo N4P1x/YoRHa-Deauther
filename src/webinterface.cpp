@@ -195,7 +195,7 @@ String WebInterface::buildMainPage() {
     String html = head();
 
     html += "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px'>";
-    html += "<h1>ESP32 DEAUTHER</h1>";
+    html += "<h1>YoRHa DEAUTHER</h1>";
     html += "<span class='status s-off' id='status'>INACTIVE</span></div>";
 
     html += "<div class='card'><div class='stats'>";
@@ -292,7 +292,7 @@ String WebInterface::buildDeauthPage(int wifi_num, uint16_t reason, bool success
 String WebInterface::buildConfigPage() {
     Configuration& cfg = Configuration::instance();
     String html = head();
-    html += "<h1>SETTINGS</h1>";
+    html += "<h1>YoRHa DEAUTHER</h1><h2 style='font-size:.9rem;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:#a0a0a0;margin-bottom:10px'>CONFIGURATION</h2>";
     html += "<form method='post' action='/config/save'><div class='card'>";
     html += "<label>AP SSID</label><input name='ssid' value='" + esc(cfg.getApSsid()) + "'>";
     html += "<label>AP PASSWORD</label><input name='pass' type='password' value='" + esc(cfg.getApPassword()) + "'>";

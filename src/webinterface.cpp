@@ -26,6 +26,7 @@ bool WebInterface::begin(int port) {
     _server->on("/rescan", handleRescan);
     _server->on("/stop", HTTP_POST, handleStop);
     _server->on("/config", handleConfig);
+    _server->on("/api/config/save", HTTP_POST, handleConfigSave);
     _server->on("/api/status", handleApiStatus);
     _server->on("/api/networks", handleApiNetworks);
     _server->onNotFound(handleNotFound);
@@ -142,6 +143,26 @@ void WebInterface::handleStop() {
 }
 
 void WebInterface::handleConfig() { _server->send(200, "text/html", buildConfigPage()); }
+
+void WebInterface::handleConfigSave() {
+    Configuration& cfg = Configuration::instance();
+    String ssid = _server->arg("ssid");
+    String pass = _server->arg("pass");
+
+    if (ssid.length() > 0) cfg.setApSsid(ssid);
+    cfg.setApPassword(pass);
+
+    if (!cfg.save()) {
+        _server->send(200, "text/plain", "SPIFFS write failed");
+        return;
+    }
+
+    // Restart AP with new credentials immediately
+    if (_wifi) _wifi->beginAP(cfg.getApSsid(), cfg.getApPassword());
+
+    _server->send(200, "text/plain", "ok");
+    Logger::instance().info("Config saved — AP restarted as '%s'", cfg.getApSsid().c_str());
+}
 
 void WebInterface::handleApiStatus() {
     String json = "{\"attacking\":" + String(_deauther ? _deauther->isAttacking() : false) +

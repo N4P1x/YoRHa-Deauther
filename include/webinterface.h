@@ -25,6 +25,7 @@ private:
     static void handleRescan();
     static void handleStop();
     static void handleConfig();
+    static void handleConfigSave();
     static void handleApiStatus();
     static void handleApiNetworks();
     static void handleNotFound();

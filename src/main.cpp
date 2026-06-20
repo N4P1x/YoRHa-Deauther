@@ -21,7 +21,7 @@ void setup() {
 
     Logger& log = Logger::instance();
     log.setLevel(Logger::LOG_DEBUG);
-    log.info("=== ESP32 Deauther v2 ===");
+    log.info("=== YoRHa Deauther v2 ===");
 
     Configuration& cfg = Configuration::instance();
     cfg.load();

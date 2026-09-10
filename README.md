@@ -1,5 +1,10 @@
 # YoRHa Deauther
 
+> ⚠️ **LEGAL NOTICE — Educational & authorized testing only.** Only use against networks you own
+> or have explicit written permission to test. Unauthorized deauthentication attacks are illegal
+> in most jurisdictions. The author assumes no liability for misuse. See [License](./LICENSE)
+> and [Security Policy](./SECURITY.md).
+
 > *A maximum-power ESP32 Wi-Fi deauther with a Nier-themed web interface*
 
 [![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange)](https://platformio.org/)
